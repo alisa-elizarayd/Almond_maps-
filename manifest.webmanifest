@@ -1,0 +1,10 @@
+{
+  "name": "Миндальные карты",
+  "short_name": "Миндальные карты",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#F5DEB3",
+  "background_color": "#F5DEB3"
+}
