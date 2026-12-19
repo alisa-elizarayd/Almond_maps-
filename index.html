@@ -303,10 +303,10 @@
 }
 
   </style>
-</head>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#F5DEB3"><meta name="apple-mobile-web-app-capable" content="yes"><style>#almondPanel[hidden]{display:none!important}#almondToggle{position:absolute;top:8px;left:8px;z-index:100;padding:10px;border:1px solid #A16531;border-radius:10px;background:#F5DEB3;color:#4C2213;cursor:pointer}@media(max-width:600px){#almondPanel{min-width:0;width:75vw;max-width:75vw;flex-shrink:0}}</style></head>
 <body>
 <div class="h-full w-full flex">
-  <aside class="panel w-[390px] max-w-[48vw] min-w-[310px] p-4 overflow-y-auto">
+  <aside id="almondPanel" class="panel w-[390px] max-w-[48vw] min-w-[310px] p-4 overflow-y-auto">
     <h1 class="text-2xl font-semibold text-[#A16531]">🥜 Миндальные карты</h1>
     <p class="text-xs text-[#4C2213] mt-0.5">by @elizarayd</p>
     <p class="mt-1 text-sm text-[#4C2213]">Структурируйте мысли как миндальные орешки — уютно и со вкусом.</p>
@@ -458,7 +458,7 @@
 <p id="status" class="mt-4 text-xs text-[#4C2213]"></p>
   </aside>
 
-  <main class="flex-1 relative">
+  <main class="flex-1 relative" style="min-width:0"><button id="almondToggle" aria-controls="almondPanel" aria-expanded="true" type="button">Hide panel</button>
     <button id="openIntroBtn" class="intro-trigger-btn" title="Инструкция">🥜</button>
     <div id="mapShell" class="map-shell h-full w-full">
       <div id="mapStage" class="map-stage"><svg id="edges" class="absolute inset-0 overflow-visible pointer-events-none"></svg><div id="nodesLayer" class="absolute inset-0"></div><div id="guideX" class="guide guide-x"></div><div id="guideY" class="guide guide-y"></div></div>
@@ -2432,5 +2432,5 @@ function addStickerButtonToUI() {
 }
 
 </script>
-</body>
+<script>(()=>{const p=document.getElementById('almondPanel'),b=document.getElementById('almondToggle');b.onclick=()=>{p.hidden=!p.hidden;b.textContent=p.hidden?'Show panel':'Hide panel';b.setAttribute('aria-expanded',String(!p.hidden))};if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))})();</script></body>
 </html>
